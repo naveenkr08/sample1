@@ -1,0 +1,36 @@
+{
+  "name": "map-capm",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@sap/cds": "^9.8.3",
+    "@sap/xssec": "^4",
+    "axios": "^1.13.6",
+    "dotenv": "^17.3.1",
+    "passport": "^0.7.0"
+  },
+  "devDependencies": {
+    "@sap/cds-dk": "^9.8.2"
+  },
+  "scripts": {
+    "start": "npx cds-serve"
+  },
+  "cds": {
+    "requires": {
+      "auth": {
+        "kind": "mocked"
+      },
+      "db": {
+        "kind": "hana"
+      },
+      "[production]": {
+        "auth": {
+          "kind": "dummy"    
+        },
+        "db": {
+          "kind": "hana"
+        }
+      }
+    }
+  }
+}
